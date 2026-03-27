@@ -1,0 +1,52 @@
+#socket = server_socket_open(2000)
+#res, data1 = server_socket_read(sock)
+#data2 = data1.decode()
+#tp_popup("{}".format(data2))
+
+#################################################################################################
+sock = server_socket_open(5000)
+while True:
+    res, rx_data = server_socket_read(sock)
+    if rx_data is None:
+        server_socket_close(sock)
+        sock = server_socket_open(5000)
+        continue
+    else:
+        res, rx_data = server_socket_read(sock)
+        tp_popup("{}".format(rx_data))
+
+#######################################################################################################
+
+sock = server_socket_open(5000)
+server_socket_write(sock, b"159aa")
+
+###############################################################################################################
+
+server_socket_open(192.168.137.100)
+
+##########################################################
+
+sock = client_socket_open("192.168.137.101", 5000)
+# 서버(ip="192.168.137.200", port=20002)에 무한 접속 시도를 합니다. 
+# 정상적으로 연결된 경우, 연결된 소켓을 반환합니다. 
+# 반환된 소켓(sock)을 이용하여 하기와 같이 데이터를 쓰고 읽고 닫습니다. 
+client_socket_write(sock, b"123abc") 
+
+#서버에 데이터전송 (b는 byte형을 의미)
+res, rx_data = client_socket_read(sock) #서버로부터 데이터 수신  
+client_socket_close(sock)
+
+##################################################################################################################
+while True:
+    sock = client_socket_open("192.168.137.101", 5000)
+    client_socket_write(sock, b"123abc") 
+
+
+############################
+while True:
+    sock = server_socket_open(50000)
+    _, rx_data = server_socket_read(sock)
+    rx_msg = rx_data.decode()
+    tp_popup("rx_data ={} ".format(rx_msg))
+    server_socket_close(sock)
+    

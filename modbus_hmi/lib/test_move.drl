@@ -1,0 +1,13 @@
+Global_home = posj(0, 0, 0, 0, 0, 0)
+Global_start = posx(0, 0, 90, 0, 90, 0)
+
+def stateC():
+    if ig get_modbus_input("st") == 4:
+        stop(DR_Q)
+        exit()
+    wait(0.1)
+
+sock = client_socket_open("192.168.137.100", 2002)
+res, data_r = client_socket_read(2002)
+data = data_r.decode()
+tp_popup("{}".format(data))
